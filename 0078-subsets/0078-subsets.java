@@ -1,18 +1,18 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> result = new ArrayList<>();
-        backtrack(0,nums,new ArrayList<>(),result);
-        return result;
+        //Backtracking solution => _ _ _ 
+        List<List<Integer>> outer = new ArrayList<>();
+        takeOrRemove(0,nums,new ArrayList<>(), outer);
+        return outer;
     }
-
-    public static void backtrack(int index, int[] nums, List<Integer> list, List<List<Integer>> result){
-        if(index>=nums.length){
-            result.add(new ArrayList<>(list));
+    public static void takeOrRemove(int i, int[] nums, List<Integer> inner, List<List<Integer>> outer){
+        if(i>=nums.length){
+            outer.add(new ArrayList<>(inner)); //** 
             return;
-        }
-        list.add(nums[index]);
-        backtrack(index+1,nums,list,result);
-        list.remove(list.size()-1);
-        backtrack(index+1,nums,list,result);
+        } 
+        inner.add(nums[i]);
+        takeOrRemove(i+1,nums,inner,outer);
+        inner.remove(inner.size()-1);
+        takeOrRemove(i+1,nums,inner,outer);
     }
 }
